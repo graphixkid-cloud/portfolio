@@ -252,6 +252,12 @@ section.block{padding-block:clamp(64px,9vw,112px)}
 @media (max-width:440px){.brand b{font-size:.95rem;letter-spacing:.05em}.brand>span>span{display:none}}
 .site-footer{background:var(--night);color:var(--night-ink-2);font-size:.85rem;border-top:1px solid rgba(238,241,244,.12)}
 .site-footer .wrap{padding-block:22px}
+/* Typography: no widows or orphans (Rick's guidelines). Headings, labels and short lines balance; paragraphs avoid a lone last word. */
+h4,.label,.thesis,.case-num,.stat span,.stat small,.meta dt,.case h4,.kicker,.sub,.decisions b,.earlier li b,.facts h3{text-wrap:balance}
+p,li,dd,blockquote,figcaption,.lede{text-wrap:pretty}
+p,li,dd,blockquote{orphans:2;widows:2}
+h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+.nowrap{white-space:nowrap}
 /* Pause/play for looping demo videos (assets/js/media.js) */
 .has-vctl{position:relative}
 .vctl{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid rgba(238,241,244,.35);border-radius:50%;background:rgba(16,20,24,.72);color:#fff;cursor:pointer;transition:background .15s ease}
@@ -361,6 +367,7 @@ html.motion .hero .wrap>*{opacity:0}
 <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="../assets/js/motion.js" defer></script>
 <script src="../assets/js/media.js" defer></script>
+<script src="../assets/js/type.js" defer></script>
 <!-- analytics -->
 <script>
   // Count visits only on the live site, not local files or previews.
