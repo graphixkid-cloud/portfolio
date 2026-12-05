@@ -23,6 +23,9 @@ SITE = "https://rickhollandsworth.com"
 TODAY = date.today().isoformat()
 
 CASES = [
+    dict(slug="finfront",
+         title="FinFront UI SDK fintech design system · Case study",
+         description="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, built Claude-first by Rick Hollandsworth."),
     dict(slug="verizon-family",
          title="Verizon Family app redesign · UX case study",
          description="How Rick Hollandsworth led a 30-person design organization to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year."),
@@ -34,10 +37,7 @@ CASES = [
          description="A smartwatch and family app that give older adults independence and their families reassurance: radically simple watch UX, an intentional Get Help slider and fall detection."),
     dict(slug="ebs",
          title="EBS BrokerTec FX trading platform · UX case study",
-         description="One HTML5 trading screen for EBS Market spot and EBS Direct FX Forwards, validated with traders in London and New York: 10,000 institutional users and a $41.8B record day on EBS Direct."),
-    dict(slug="finfront",
-         title="FinFront UI SDK fintech design system · Case study",
-         description="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, built Claude-first by Rick Hollandsworth."),
+         description="One HTML5 trading screen for EBS Market spot and EBS Direct FX Forwards, validated with traders in London and New York: 10,000 institutional users and a $41.8B record day on EBS Direct.")
 ]
 
 # Standalone resource pages: _tools/pages/<slug>.html -> <slug>/index.html (same shell as the case pages).
@@ -51,6 +51,7 @@ PDFS = {  # path: lastmod
     "assets/pdf/ai-guardrails-checklist.pdf": "2026-10-27",
     "assets/pdf/rick-hollandsworth-resume.pdf": "2026-10-18",
     "assets/pdf/ebs-case-study.pdf": "2026-10-01",
+    "assets/pdf/verizon-family-summary.pdf": "2026-12-05",
     "assets/pdf/finfront-overview.pdf": "2026-10-26",
     "assets/pdf/finfront-design-library-case-study.pdf": "2026-10-26",
     "assets/pdf/finfront-ai-assistant-case-study.pdf": "2026-10-26",
