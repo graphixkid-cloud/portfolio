@@ -14,12 +14,18 @@ def k():
 
 
 def test_contains_key_facts(k):
-    assert "$41.8B" in k and "30-person" in k and "−2.47%" in k
+    assert "$41.8B" in k and "30-person" in k and "4.4–4.8" in k
 
 
 def test_leaves_out_confidential_verizon_counts(k):
     # Rick, Oct 29: product-level Verizon usage figures are proprietary and stay off public pages
     for figure in ["700K", "2.4M", "2M+", "950K", "1.2M", "5.7M", "5.74M"]:
+        assert figure not in k, figure
+
+
+def test_leaves_out_raw_verizon_nps_and_churn(k):
+    # Rick, Dec 5 2026: public pages give the NPS swing (about 20 points), never raw scores or churn
+    for figure in ["−17", "-17", "+7 on iOS", "−2.47%", "-2.47%", "Net churn", "net churn"]:
         assert figure not in k, figure
 
 
