@@ -83,6 +83,7 @@ for (const url of targets) {
     assert.ok(await dlg.getByText("AI can make mistakes. Check the case studies or ask Rick.", { exact: false }).isVisible());
     assert.ok(await p.evaluate(() => document.querySelector("#ask-panel").contains(document.activeElement)), "focus inside");
     await p.keyboard.press("Escape");
+    await dlg.waitFor({ state: "hidden", timeout: 1000 }); // closes in reverse over the fast token (150ms)
     assert.ok(await dlg.isHidden());
     assert.equal(await p.evaluate(() => document.activeElement.className), "ask-launcher");
   });

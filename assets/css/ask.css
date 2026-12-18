@@ -17,8 +17,8 @@
 /* launcher */
 .ask-launcher{position:fixed;right:24px;bottom:24px;z-index:1001;display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-width:56px;height:56px;padding:0 15px;border:0;border-radius:28px;background:var(--ask-accent);color:#fff;box-shadow:var(--ask-shadow);
-  transition:background .15s ease,transform .15s ease}
-.ask-launcher:hover{background:var(--ask-accent-strong)}
+  transition:background var(--motion-duration-fast,150ms) var(--motion-easing-standard,cubic-bezier(.4,0,.2,1)),transform var(--motion-duration-instant,100ms) var(--motion-easing-standard,cubic-bezier(.4,0,.2,1))}
+@media (hover:hover) and (pointer:fine){.ask-launcher:hover{background:var(--ask-accent-strong)}}
 .ask-launcher:active{transform:scale(.96)}
 .ask-launcher-text{display:none;font-weight:600;font-size:16px;padding-right:6px}
 .ask-launcher--label .ask-launcher-text{display:inline}
@@ -27,8 +27,12 @@
 /* panel */
 .ask-panel{position:fixed;right:24px;bottom:96px;z-index:1000;width:380px;height:min(720px,calc(100vh - 120px));
   display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--ask-shadow);
-  animation:ask-in .18s ease-out}
-@keyframes ask-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  transform-origin:calc(100% - 28px) calc(100% + 44px);
+  animation:ask-in var(--motion-duration-base,250ms) var(--motion-easing-enter,cubic-bezier(.23,1,.32,1))}
+/* Grows out of the launcher; closing plays the opening in reverse (ask.js adds .ask-closing). */
+@keyframes ask-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ask-panel.ask-closing{pointer-events:none;animation:ask-out var(--motion-duration-fast,150ms) var(--motion-easing-exit,cubic-bezier(.4,0,1,1)) both}
+@keyframes ask-out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.96)}}
 .ask-scrim{position:fixed;inset:0;z-index:999;background:rgba(16,20,24,.5)}
 
 .ask-header{display:flex;align-items:center;gap:12px;padding:16px 14px 16px 18px;background:var(--ask-night);color:#fff;flex:none}
@@ -124,7 +128,7 @@
   /* phones: always the round icon button; the "Ask about Rick" pill covered the hero buttons */
   .ask-launcher--label{padding:0 15px}
   .ask-launcher--label .ask-launcher-text{display:none}
-  .ask-panel{left:0;right:0;bottom:0;width:100%;height:min(780px,calc(100% - 64px));border-radius:18px 18px 0 0}
+  .ask-panel{left:0;right:0;bottom:0;width:100%;height:min(780px,calc(100% - 64px));border-radius:18px 18px 0 0;transform-origin:bottom center}
   .ask-root.ask-open .ask-launcher{display:none}
   .ask-footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
   .ask-rate-btn{width:44px;height:44px}

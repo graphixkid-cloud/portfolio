@@ -464,8 +464,16 @@
   // On phones, don't pop the keyboard over the answer: focus the conversation instead of the input.
   function focusInput() { if (mq.matches) log.focus({ preventScroll: true }); else input.focus(); }
   var mq = window.matchMedia ? window.matchMedia("(max-width: 600px)") : { matches: false };
+  // Closing plays the opening in reverse (CSS .ask-closing, the fast token); opening again mid-close turns it around.
+  var closeTimer = null;
+  function hidePanel() {
+    clearTimeout(closeTimer); closeTimer = null;
+    panel.classList.remove("ask-closing");
+    panel.hidden = true; scrim.hidden = true;
+  }
   function open() {
     if (state.open && !panel.hidden) return;
+    if (closeTimer) { hidePanel(); void panel.offsetWidth; }
     state.open = true;
     panel.hidden = false; scrim.hidden = !mq.matches;
     panel.setAttribute("aria-modal", mq.matches ? "true" : "false");
@@ -481,8 +489,11 @@
     setTimeout(function () { if (contactView.hidden) focusInput(); }, 30);
   }
   function close() {
+    if (!state.open && panel.hidden) return;
     state.open = false;
-    panel.hidden = true; scrim.hidden = true;
+    var still = !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || panel.hidden) hidePanel();
+    else { scrim.hidden = true; panel.classList.add("ask-closing"); clearTimeout(closeTimer); closeTimer = setTimeout(hidePanel, 200); }
     setInert(false);
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-label", "Ask about Rick");
@@ -490,10 +501,10 @@
     root.classList.remove("ask-open");
     launcher.focus();
   }
-  launcher.addEventListener("click", function () { if (panel.hidden) open(); else close(); });
+  launcher.addEventListener("click", function () { if (state.open && !panel.hidden) close(); else open(); });
   closeBtn.addEventListener("click", close);
   scrim.addEventListener("click", close);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && state.open && !panel.hidden) { e.preventDefault(); close(); } });
   window.addEventListener("pagehide", save);
 
   function mount() {

@@ -11,8 +11,10 @@
  *  - ScrollTrigger.refresh() is never run while the page is scrolling: it restores the old scroll
  *    position and would cancel a smooth in-page jump (that was the Work/About/Contact nav bug).
  *
- * The <head> adds the "motion" class to <html> so the hero can start hidden without a flash.
- * This file removes that class once it has taken over (or straight away if it can't run).
+ *  - Timing comes from the motion tokens in the page's :root (--motion-duration-*, --motion-easing-*).
+ *  - The hero intro is CSS (html.hero-in in the <head>); this file only adds the hero's scroll drift.
+ *  - Reveals play once per page per browser session: window.__seen (set in the <head>) skips them on a
+ *    return visit or a link to a #section, and the content is simply there.
  */
 (function () {
   var root = document.documentElement;
@@ -37,23 +39,47 @@
 
   function setup() {
 
-  var EASE = 'power3.out';
+  // Motion tokens from :root, so the script and the CSS share one source of truth.
+  var css = getComputedStyle(root);
+  function token(name, fallback) { var v = css.getPropertyValue(name).trim(); return v || fallback; }
+  function seconds(name, fallback) { var v = parseFloat(token(name, '')); return (isNaN(v) ? fallback : v) / 1000; }
+  // A cubic-bezier() token as a GSAP ease function.
+  function bezier(str) {
+    var n = (str.match(/-?\d*\.?\d+/g) || []).map(Number);
+    if (n.length !== 4) return 'power3.out';
+    var x1 = n[0], y1 = n[1], x2 = n[2], y2 = n[3];
+    function at(t, a, b) { var u = 1 - t; return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t; }
+    return function (x) {
+      if (x <= 0 || x >= 1) return x;
+      var lo = 0, hi = 1, t = x;
+      for (var i = 0; i < 24; i++) { t = (lo + hi) / 2; if (at(t, x1, x2) < x) lo = t; else hi = t; }
+      return at(t, y1, y2);
+    };
+  }
+  var SLOW = seconds('--motion-duration-slow', 400);
+  var EASE = bezier(token('--motion-easing-enter', 'cubic-bezier(0.23,1,0.32,1)'));
+  var RISE = 16, STAGGER = 0.04;
+  var seen = !!window.__seen;
   var $ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
   // Mark everything we touch so print styles can force it visible.
   function mark(els) { els.forEach(function (el) { el.classList.add('m-anim'); }); return els; }
 
-  /* Reveal a group of elements when the first of them scrolls into view. */
+  /* Reveal a group of elements when the first of them scrolls into view: slow + enter, at most a
+     16px rise, 40ms apart. Skipped on a return visit. CSS transitions are paused while GSAP runs (.m-run). */
   function reveal(els, opts) {
+    if (seen) return;
     els = mark(els.filter(Boolean));
     if (!els.length) return;
     opts = opts || {};
+    els.forEach(function (el) { el.classList.add('m-run'); });
     gsap.from(els, {
       opacity: 0,
-      y: opts.y == null ? 32 : opts.y,
-      duration: opts.duration || 0.9,
+      y: Math.min(opts.y == null ? RISE : opts.y, RISE),
+      duration: SLOW,
       ease: EASE,
-      stagger: opts.stagger == null ? 0.08 : opts.stagger,
+      stagger: Math.min(opts.stagger == null ? STAGGER : opts.stagger, STAGGER),
       clearProps: 'transform,opacity',
+      onComplete: function () { els.forEach(function (el) { el.classList.remove('m-run'); }); },
       scrollTrigger: { trigger: opts.trigger || els[0], start: opts.start || 'top 85%', once: true }
     });
   }
@@ -69,36 +95,15 @@
   }
 
   /* ---------- Hero (home page) ---------- */
+  // The intro itself is CSS (see html.hero-in); the stats arrive as final numbers, never counted up.
+  root.classList.remove('motion');
   var hero = document.querySelector('.hero .wrap');
   if (hero) {
-    var parts = mark([hero.querySelector('.label'), hero.querySelector('h1'), hero.querySelector('.lede'), hero.querySelector('.hero-actions')].filter(Boolean));
-    var stats = mark($('.stat', hero));
-    root.classList.remove('motion'); // hand the hidden start state from CSS to GSAP
-    var intro = gsap.timeline({ defaults: { ease: EASE } });
-    intro.from(parts, { opacity: 0, y: 28, duration: 1, stagger: 0.1, clearProps: 'transform,opacity' })
-         .from(stats, { opacity: 0, y: 20, duration: 0.8, stagger: 0.08, clearProps: 'transform,opacity' }, '-=0.55');
-
-    // Count the headline numbers up ("$41.8B", "20M", "30", "5×"); screen readers get the final value.
-    stats.forEach(function (stat, i) {
-      var b = stat.querySelector('b');
-      var m = b && b.textContent.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
-      if (!m) return;
-      var end = parseFloat(m[2]), dec = (m[2].split('.')[1] || '').length, n = { v: 0 };
-      b.setAttribute('aria-label', b.textContent);
-      gsap.to(n, {
-        v: end, duration: 1.4, ease: 'power2.out', delay: 0.55 + i * 0.08,
-        onUpdate: function () { b.textContent = m[1] + n.v.toFixed(dec) + m[3]; },
-        onComplete: function () { b.textContent = m[1] + m[2] + m[3]; }
-      });
-    });
-
     // As the hero scrolls away its content drifts up and dims a little (scrubbed to the scrollbar).
     gsap.to(hero, {
       y: -60, opacity: 0.35, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
     });
-  } else {
-    root.classList.remove('motion');
   }
 
   /* ---------- Client logos ---------- */
@@ -113,7 +118,7 @@
     if (summary) reveal($(':scope > *', summary), { y: 28, stagger: 0.09 });
     var heroShot = cs.querySelector('.case-hero .shot');
     if (heroShot) {
-      reveal([heroShot], { y: 48, duration: 1.1, start: 'top 90%' });
+      reveal([heroShot], { start: 'top 90%' });
       settle(heroShot.querySelector('img, video'), 1.1);
     }
     reveal($('.meta > div', cs), { y: 20, stagger: 0.07 });
@@ -135,7 +140,7 @@
 
   var portrait = document.querySelector('.about > img');
   if (portrait) {
-    reveal([portrait], { y: 40, duration: 1.1 });
+    reveal([portrait]);
     reveal($('.about .bio > p'), { y: 24, stagger: 0.1, trigger: portrait });
     reveal($('.about .facts > div'), { y: 20, stagger: 0.08 });
   }
@@ -147,17 +152,17 @@
     d.addEventListener('toggle', function () {
       if (d.open) {
         var inner = mark($('.rec', d));
-        gsap.fromTo(inner, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE, stagger: 0.05, clearProps: 'transform,opacity' });
+        gsap.fromTo(inner, { opacity: 0, y: RISE }, { opacity: 1, y: 0, duration: SLOW, ease: EASE, stagger: STAGGER, clearProps: 'transform,opacity' });
       }
       refresh(); // the page got taller or shorter; re-measure everything below
     });
   });
-  if (recs.length) {
-    gsap.set(recs, { opacity: 0, y: 36 });
+  if (recs.length && !seen) {
+    gsap.set(recs, { opacity: 0, y: RISE });
     ST.batch(recs, {
       start: 'top 90%', once: true,
       onEnter: function (batch) {
-        gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: EASE, stagger: 0.1, clearProps: 'transform,opacity' });
+        gsap.to(batch, { opacity: 1, y: 0, duration: SLOW, ease: EASE, stagger: STAGGER, clearProps: 'transform,opacity' });
       }
     });
   }
