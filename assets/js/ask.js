@@ -15,10 +15,10 @@
   var LINKEDIN = "https://www.linkedin.com/in/rickhollandsworth/";
   var SITE = "https://rickhollandsworth.com";
   var MAX = 500;
-  var STARTERS = ["What did Rick do at EBS?", "Has Rick led design teams?", "Show me his fintech work", "What’s his design-systems experience?"];
-  var INTRO1 = "Hi! I’m an AI assistant for Rick Hollandsworth’s portfolio. I can answer questions about his experience, case studies and skills, and point you to the right page.";
-  var INTRO2 = "I can’t speak for Rick or share anything that isn’t on his site. For anything else, contact Rick directly.";
-  var STORE = "ask-conversation";
+  var STARTERS = ["How did Rick choose what to cut at Verizon?", "What did traders teach Rick?", "What AI work has Rick shipped?", "How does Rick design components?"];
+  var INTRO1 = "I’m Rick’s AI portfolio assistant. I can point you to a design decision, a case study or a résumé.";
+  var INTRO2 = "I use Rick’s published work and can make mistakes. Check the linked work or ask Rick directly.";
+  var STORE = "ask-conversation-v2";
 
   // Preview gate: with data-preview, the widget only appears after visiting a page with ?ask=1 once.
   function store(kind) { try { return window[kind]; } catch (e) { return null; } }
@@ -190,7 +190,7 @@
   function passwordNotice() {
     var box = el("div", { class: "ask-notice ask-notice--lock" });
     box.appendChild(el("div", { class: "ask-notice-head" }, [icon("lock"), el("strong", { text: "Password required" })]));
-    box.appendChild(el("p", { text: "The Verizon case-study PDFs are password-protected. Rick includes the password in his application materials, or you can ask him for it." }));
+    box.appendChild(el("p", { text: "The full Verizon PDFs are protected. Read the public web case studies or contact Rick to request access." }));
     box.appendChild(contactButton("Ask Rick for the password"));
     box.appendChild(el("div", { class: "ask-contact-links" }, [
       el("a", { class: "ask-link ask-iconlink", href: "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Case study password request"), onclick: function () { track("password-email"); } }, [icon("mail"), el("span", { text: "Email Rick" })]),
@@ -471,6 +471,11 @@
     panel.classList.remove("ask-closing");
     panel.hidden = true; scrim.hidden = true;
   }
+  var trigger = null;
+  document.querySelectorAll("[data-open-assistant]").forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener("click",function(){trigger = button; open();});
+  });
   function open() {
     if (state.open && !panel.hidden) return;
     if (closeTimer) { hidePanel(); void panel.offsetWidth; }
@@ -499,7 +504,7 @@
     launcher.setAttribute("aria-label", "Ask about Rick");
     lIconChat.hidden = false; lIconClose.hidden = true;
     root.classList.remove("ask-open");
-    launcher.focus();
+    (trigger || launcher).focus(); trigger = null;
   }
   launcher.addEventListener("click", function () { if (state.open && !panel.hidden) close(); else open(); });
   closeBtn.addEventListener("click", close);

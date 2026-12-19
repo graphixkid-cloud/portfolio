@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_pages import CASES, PDFS, SITE  # noqa: E402
 
-FORBIDDEN = ["uxd2026"]  # the Verizon PDF password must never reach the assistant
+FORBIDDEN = ["in my application materials", "in his application materials", "million subscribers", "churn rate"]
 SKIP = {"script", "style", "svg", "nav", "header", "video", "button", "picture"}  # elements with end tags
 VOID_IGNORE = {"img", "source", "input", "meta", "link"}
 BLOCK = {"p", "div", "section", "article", "li", "dt", "dd", "h1", "h2", "h3", "h4", "h5",
@@ -138,9 +138,11 @@ def build_knowledge(root: Path) -> str:
 
 
 def pages(root: Path) -> dict:
-    out = {"home": {"title": "Home — Rick Hollandsworth, Principal / Staff Product Designer", "url": f"{SITE}/"}}
+    out = {"home": {"title": "Home — Rick Hollandsworth, Principal Product Designer", "url": f"{SITE}/"}}
     for c in CASES:
         out[c["slug"]] = {"title": c["title"], "url": f"{SITE}/work/{c['slug']}/"}
+    for path, title in [("consumer","Consumer apps and wearables"),("fintech","Financial products"),("ai-systems","AI and design systems")]:
+        out[path] = {"title": title, "url": f"{SITE}/{path}/"}
     return out
 
 

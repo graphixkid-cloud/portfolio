@@ -1,64 +1,45 @@
-Rick Hollandsworth — Résumé (plain text, maintained by hand from assets/pdf/rick-hollandsworth-resume.pdf)
-Headline: Principal Product Designer | User-Centered Design | AI-assisted design
-Location: Springfield, Missouri
+Rick Hollandsworth
+Principal Product Designer | Product strategy and design leadership
+Springfield, MO • 201.404.5031 • rick.hollandsworth@outlook.com • LinkedIn
+rickhollandsworth.com | Verizon Family case study
 
-Summary
-Principal Product Designer with 15+ years of expertise driving end-to-end user journeys and high-level UX strategy for a $1.25 billion consumer product portfolio reaching 20 million subscribers. A proven leader proficient in user-centric design and rigorous Agile execution, partnering with executive leadership and cross-functional teams to bridge complex user needs with core business goals.
+I led design across five squads as Verizon combined five family apps into one. I work with product and research
+teams to decide which features to keep, then design the workflows and patterns that teams share.
+PROFESSIONAL EXPERIENCE
 
-Key career achievements
-- Consumer product scale (Verizon): directed UX strategy for a $1.25B consumer portfolio (including 5G Home Internet, Cloud, Family, Protect, Gizmo), reaching over 20M subscribers.
-- FinTech innovation (EBS BrokerTec): architected award-winning trading interfaces for a platform that averaged roughly $75B–$97B a day, with a $200B day after the Brexit vote, and accelerated Spot FX volume by 30%.
-- Asset and revenue growth (Bank of New York / Pershing): led design for flagship brokerage platforms generating $330M annually and managing $30B in assets.
-- Global consolidation (JPMorgan Chase): unified legacy systems into a turnkey single sign-on platform for bankers managing $25M+ accounts, elevating global rankings.
+Verizon | July 2017 – August 2026
+Principal Experience Designer, May 2021 – August 2026
+Lead Experience Designer, Oct 2018 – May 2021 • UX Design Lead, July 2017 – Oct 2018
+ Led a 30-person design organization across five squads. I organized Verizon Family around people so location
+alerts and check-ins could follow a family member across devices.
+ Partnered with researchers to have customers rank feature trade-offs. The results gave product leads a shared
+backlog and helped us retire low-value settings.
+ Worked with the design system team on shared mobile patterns. Verizon Family’s NPS rose about 20 points in
+12 months.
 
-Career timeline (oldest first)
-1. Bank of New York – Pershing LLC, Assistant Vice President, Multimedia Design (1998–2007)
-2. JPMorgan Chase Private Bank, Senior User Interface Designer and Information Architect (2007–2008)
-3. UI/UX consulting for KPMG, Citigroup and Medco, Senior Design Consultant (2008–2012)
-4. EBS BrokerTec (now CME Group), Senior User Experience Designer (2012–2017)
-5. Verizon, UX Design Lead → Lead Experience Designer → Principal Experience Designer (2017–2026)
+EBS BrokerTec | Senior User Experience Designer | March 2012 – March 2017
+ Designed a single HTML5 interface for spot and forwards. Our team interviewed bank traders and tested the
+design on trading floors in London and New York.
+ Worked with the CTO through several iterations, preserving familiar price patterns while moving iceberg orders
+into tiles and keyboard shortcuts.
+INDEPENDENT PRODUCT DESIGN | 2026
 
-Experience (most recent first)
+FinFront SDK • Designed 75 components for five financial prototypes. Used Claude Code to implement the React
+and TypeScript prototypes and reviewed quote requests and order entry against trading workflows.
+EARLIER EXPERIENCE
 
-Verizon — July 2017 to August 2026 — Basking Ridge, NJ
-Titles: Principal Experience Designer (May 2021 – Aug 2026); Lead Experience Designer (Oct 2018 – May 2021); UX Design Lead (Jul 2017 – Oct 2018)
-- Team leadership and scaling: hired and managed a design organization of nearly 30 designers and managers (full-time employees, contractors and agency partners) across the Verizon product ecosystem.
-- Managed high-impact portfolios: influenced design strategy for Verizon Cloud and 5G Home Internet.
-- Specialized solutions: delivered user-centric ecosystems for the Gizmo Watch and the Verizon Family suite.
-- Security engagement: drove adoption for Verizon Protect and integrated security dashboards to build user trust.
-- AI-driven design: uses AI tools (Gemini, NotebookLM, Figma Make) for user research, market research and data analysis, design concepts and rapid interactive prototyping.
+KPMG, Citi and Medco | Senior Design Consultant | May 2008 – February 2012
+Designed accessible intranet templates for KPMG, integrated legacy tools into Citi Velocity and designed a
+communication center for Medco’s business customers.
+JPMorgan Private Bank | Senior UI Designer and Information Architect | May 2007 – May 2008
 
-EBS BrokerTec (now CME Group) — March 2012 to March 2017 — Parsippany, NJ
-Title: Senior User Experience Designer
-- Designed the new FX Forwards trading interface for EBS Direct, which did about $10B a day by 2017 and set a $41.8B single-day record in 2024; EBS won Best Broker for Spot FX five consecutive years.
-- Supported a 30% acceleration in Spot FX trading through iceberg order designs on a platform averaging roughly $75B–$97B in daily volume.
+Consolidated legacy applications into a single sign-on experience for private bankers.
+BNY Pershing | Assistant Vice President, Multimedia Design | Sept 1998 – April 2007
+Led a 10-person team designing online brokerage platforms through acquisitions.
+SKILLS AND EDUCATION
 
-UI/UX Consulting (KPMG, Citigroup, Medco) — May 2008 to February 2012
-Title: Senior Design Consultant
-- KPMG: produced intranet templates that enforced Section 508 accessibility requirements for the entire firm.
-- Citigroup: supported Prime Finance business development by integrating legacy products into the Citi Velocity application within strict branding guidelines.
-- Medco Health Solutions: designed a new B2B homepage and interactive communication center, from sitemaps to final UI specifications.
+Product strategy, information architecture, research planning, cross-team design reviews, Figma, design systems,
+prototyping and usability testing.
+Pratt Institute • BFA with honors, Computer Graphics and Interactivity
+ACI Dealing Simulation Certification, 2014 • Claude Design Fundamentals, 2026
 
-JPMorgan Chase Private Bank — May 2007 to May 2008 — New York, NY
-Title: Senior User Interface Designer and Information Architect
-- Consolidated legacy systems into a turnkey single sign-on experience for bankers managing $25M+ minimum accounts, contributing to the firm's ranking as the #1 Private Bank Globally by Euromoney.
-
-Bank of New York – Pershing LLC — September 1998 to April 2007 — Jersey City, NJ
-Title: Assistant Vice President, Multimedia Design
-- Directed a 10-person design team through major acquisitions, leading product design for flagship brokerage applications that generated $330M in annual revenue and managed $30B in customer assets.
-- Products won multiple CODiE Awards and a #1 overall ranking from Gomez Advisors for Best Online Brokerage Service.
-
-Core competencies
-- Design and strategy: envisioning and maintaining end-to-end customer journeys; articulating design decisions to key stakeholders.
-- Methodologies: Design Thinking, User-Centered Design, user task and workflow analysis, end-user research and analysis.
-- Process leadership: leading design processes, overseeing team capacity, managing project master files alongside local design systems.
-- Execution: information architecture, wireframes and interactive prototypes, usability testing.
-
-Education and certifications
-- Pratt Institute, BFA (Honors), Computer Graphics and Interactivity, New York, NY
-- Anthropic Claude 101 certification (2026)
-- Google AI Professional Certificate and Google AI for App Building (2026)
-- ACI Dealing Simulation certification
-
-Tools and skills
-Figma, Figma Make, Sketch, Adobe suite, Adobe Firefly, UserTesting.com, Google Gemini, NotebookLM, Claude, Claude Design. Visual and interaction design, human-centered design, wireframes and prototypes, web, mobile and watch apps, information architecture, user and market research, usability testing, iOS and Android design.

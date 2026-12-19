@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Verizon Family app redesign · UX case study · Rick Hollandsworth</title>
-<meta name="description" content="How Rick Hollandsworth led a 30-person design organization to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.">
+<meta name="description" content="How Rick Hollandsworth led five squads to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.">
 <meta name="author" content="Rick Hollandsworth">
 <link rel="canonical" href="https://rickhollandsworth.com/work/verizon-family/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rickhollandsworth.com/work/verizon-family/">
 <meta property="og:title" content="Verizon Family app redesign · UX case study · Rick Hollandsworth">
-<meta property="og:description" content="How Rick Hollandsworth led a 30-person design organization to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.">
+<meta property="og:description" content="How Rick Hollandsworth led five squads to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.">
 <meta property="og:image" content="https://rickhollandsworth.com/assets/img/og-verizon-family.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verizon Family app redesign · UX case study · Rick Hollandsworth">
-<meta name="twitter:description" content="How Rick Hollandsworth led a 30-person design organization to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.">
+<meta name="twitter:description" content="How Rick Hollandsworth led five squads to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.">
 <meta name="twitter:image" content="https://rickhollandsworth.com/assets/img/og-verizon-family.jpg">
 <script type="application/ld+json">
 {
@@ -29,7 +29,7 @@
    "@id": "https://rickhollandsworth.com/work/verizon-family/#case-study",
    "headline": "Verizon Family app redesign · UX case study",
    "name": "Verizon Family",
-   "description": "How Rick Hollandsworth led a 30-person design organization to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.",
+   "description": "How Rick Hollandsworth led five squads to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year.",
    "url": "https://rickhollandsworth.com/work/verizon-family/",
    "image": "https://rickhollandsworth.com/assets/img/og-verizon-family.jpg",
    "inLanguage": "en",
@@ -133,7 +133,7 @@ p{margin:0}
 }
 
 /* Hero */
-.hero{position:relative;background:var(--night) url("assets/img/hero.webp") center right/cover no-repeat;color:var(--night-ink)}
+.hero{position:relative;background:var(--night) url("/assets/img/hero.webp") center right/cover no-repeat;color:var(--night-ink)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,20,24,.96) 0%,rgba(16,20,24,.86) 45%,rgba(16,20,24,.55) 100%)}
 .hero .wrap{position:relative;padding-block:clamp(56px,9vw,112px) clamp(40px,6vw,72px)}
 .hero .label{color:#9fbbd6}
@@ -328,6 +328,69 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .m-run{transition:none!important}
 @media print{.m-anim{opacity:1!important;visibility:visible!important;transform:none!important}.scroll-progress{display:none}}
+/* Portfolio and audience landing pages */
+.hero{background:#111c28;overflow:hidden}
+.hero::before{background:radial-gradient(ellipse at 82% 60%,#2c4966 0,transparent 54%),linear-gradient(110deg,#101418 8%,#152437)}
+.hero .front{display:grid;grid-template-columns:1.07fr 1fr;gap:4%;align-items:center;padding-block:clamp(42px,5.1vw,78px)}
+.hero h1{font-size:clamp(2.7rem,4.9vw,4.15rem);max-width:19ch;line-height:1.02;margin-top:15px;letter-spacing:-.02em}
+.hero .lede{font-size:clamp(1.06rem,1.5vw,1.23rem);line-height:1.46;color:#d6e0e9;margin-top:20px;max-width:52ch}
+.label,.nav a,.menu-btn{font-size:.94rem}
+.hero-actions{margin-top:26px}
+.hero :focus-visible,.contact :focus-visible{outline-color:#f8d9a9}
+.stage{position:relative;aspect-ratio:1.26;isolation:isolate}
+.stage img{position:absolute;filter:drop-shadow(0 18px 20px #040c1899)}
+.stage .desk{width:94%;top:3%;right:0;border:5px solid #090f16;border-radius:10px;transform:perspective(1000px) rotateY(-9deg) rotateZ(2deg)}
+.stage .phones{width:96%;bottom:1%;left:-3%}
+.stage-main{width:100%;inset:0;margin:auto;border-radius:6px}
+.stage.consumer{display:flex;align-items:center}
+.stage.consumer .stage-main{width:112%;max-width:112%;left:-6%}
+#work{padding-block:clamp(30px,3vw,52px) 55px}
+#work .section-head{align-items:center;margin-bottom:28px;padding-bottom:16px}
+.lenses{display:flex;flex-wrap:wrap;gap:0 24px}
+.lenses a{min-height:44px;display:inline-flex;align-items:center;font-size:1rem;color:var(--ink-2);font-weight:500;text-decoration:none}
+.lenses a:hover,.lenses a[aria-current]{color:var(--accent-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.portfolio-grid .case-card{padding:0 0 32px;margin:0;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--rule)}
+.case-card .case-intro{display:flex;flex-direction:column;align-items:stretch;gap:23px;height:100%}
+.case-card .case-hero{order:-1}
+.case-card .case-summary{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.case-card .case-summary h3{font-size:clamp(2rem,3vw,2.55rem);margin-top:8px}
+.case-card .case-num{color:var(--accent-strong);text-transform:uppercase;letter-spacing:.1em}
+.case-card .thesis{font:400 1.12rem/1.48 var(--font-body);margin:12px 0 22px;text-wrap:pretty}
+.case-card .btn{margin-top:auto}
+.case-card figcaption{display:none}
+.case-card .shot{border-radius:12px;background:#dce6ee}
+#verizon-family.case-card .shot{background:linear-gradient(135deg,#f7e4dc,#efc0c0)}
+#ebs.case-card .shot{background:linear-gradient(140deg,#c4dbe8,#92b4d7)}
+#finfront.case-card .shot{background:#d4d5ec}
+.case-card .shot img,.case-card .shot video{filter:drop-shadow(0 7px 9px #0e233128)}
+.case-card#verizon-family .shot img{inset:auto 0 0;width:100%;height:auto}
+.case-card#ebs .shot img{inset:auto 6% -6%;width:88%;height:auto;border-radius:5px}
+.case-hero .shot.dialogue{background:linear-gradient(130deg,#243f55,#121e2f);display:grid;place-items:center;padding:18px;min-height:248px;aspect-ratio:auto}
+.case-card .shot.dialogue{aspect-ratio:16/9}
+.exchange{max-width:385px;width:98%;font:400 1rem/1.35 var(--font-body);color:white;display:grid;gap:10px}
+.exchange>span,.exchange>strong{font-size:.875rem;color:#c4d8ee}
+.exchange>p{background:#416793;border-radius:15px 15px 2px 15px;padding:9px 14px;margin-left:9%;color:white}
+.exchange>div{display:flex;align-items:flex-start;gap:10px}
+.dialogue .exchange img{position:static;width:34px;height:34px;border-radius:50%;flex:none}
+.exchange strong{margin-left:44px}
+.adoption{grid-column:1/-1;max-width:72ch}.adoption p{margin:12px 0}
+button[data-open-assistant]{border:none;cursor:pointer;margin:0 16px 8px 0}
+button[hidden]{display:none!important}
+.case-stats b{white-space:normal}
+@media(max-width:900px){.hero .front{grid-template-columns:1.15fr 1fr}.portfolio-grid{gap:32px 22px}.case-card .shot.dialogue{aspect-ratio:auto}.brand span span{font-size:.81rem}}
+@media(max-width:740px){
+.hero .front{display:block;padding-block:34px 0}.hero h1{font-size:clamp(2.37rem,9.8vw,3.35rem);margin-top:12px}
+.hero .lede{margin-top:16px;font-size:1.05rem}.hero-actions{margin-top:20px;gap:10px}.hero-actions .btn{padding:15px 13px;font-size:.875rem;letter-spacing:.08em}
+.stage{width:min(92%,410px);aspect-ratio:1.9;margin:24px auto 0}
+.stage .desk{width:76%;right:5%}.stage .phones{width:87%;left:0;bottom:-6%}
+.stage-main{width:86%;top:0;bottom:auto}.stage.consumer .stage-main{top:auto;bottom:0}
+.portfolio-grid{grid-template-columns:1fr}.lenses{gap:0 16px}.lenses a{font-size:.98rem}
+#work .section-head{gap:7px;margin-bottom:20px;padding-bottom:8px}.case-card .case-intro{gap:18px}
+.case-card .thesis{font-size:1.06rem}.case-hero .shot.dialogue{padding:17px 14px}
+.site-header .brand b{font-size:.97rem}.brand span span{font-size:.75rem}.brand{gap:8px}.menu-btn{min-height:44px}
+}
+
 </style>
 <link rel="stylesheet" href="../../assets/css/ask.css">
 </head>
@@ -358,27 +421,28 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
     <article class="case" id="verizon-family">
       <div class="case-intro">
         <div class="case-summary">
-          <span class="case-num">02 · Verizon</span>
+          <span class="case-num">Verizon</span>
           <h1 class="case-title">Verizon Family</h1>
-          <p class="thesis">Consolidating five legacy family products into one app, and turning NPS around by nearly 20 points in a year.</p>
+          <p class="thesis">I brought five apps into one by organizing the experience around family members. NPS rose about 20 points in 12 months.</p>
         </div>
         <div class="case-hero media">
           <figure><div class="shot"><img src="../../assets/img/family.webp" alt="Verizon Family app screens: profiles, safe walk alerts, live map, family line calling and real-time tracking" width="1918" height="738" loading="lazy"></div><figcaption>Profiles · Safe walk · Live map · Family calling</figcaption></figure>
         </div>
       </div>
+      <p><a href="../../assets/pdf/verizon-family-summary.pdf" data-goatcounter-click="pdf-verizon-family-summary" data-goatcounter-title="Family summary">Read the one-page summary (PDF)</a></p>
       <dl class="meta">
-        <div><dt>My role</dt><dd>Led a 30-person cross-functional design organization across five autonomous product squads: 8 full-time designers, 8 contractors and 14 agency partners from Publicis Sapient.</dd></div>
-        <div><dt>Scale</dt><dd>A paying subscriber base migrating from five legacy products into one app</dd></div>
-        <div><dt>Timeline</dt><dd>3-month redesign sprint; unified app launched H2 2024</dd></div>
+        <div><dt>My role</dt><dd>I led design across five product squads.</dd></div>
+        <div><dt>Research</dt><dd>Customers ranked features in moderated sessions with our research team.</dd></div>
+        <div><dt>Scope</dt><dd>Five apps consolidated into Verizon Family.</dd></div>
       </dl>
       <section class="case-block">
         <h2 class="kicker">The problem</h2>
-        <p>Verizon's family products were spread across five separate apps: Smart Family, GizmoHub, Care Smart, Hum and Smart Locator. Each carried years of accumulated settings, nothing gave the household a shared picture, and third-party vendor latency slowed everything down. Sentiment showed it: combined NPS was deep in negative territory.</p>
+        <p>Verizon's family products were spread across five separate apps: Smart Family, GizmoHub, Care Smart, Hum and Smart Locator. Each had its own settings. Parents had to switch apps to see what was happening across the household.</p>
       </section>
       <section class="case-block">
         <h2 class="kicker">Key decisions</h2>
         <ol class="decisions" style="--cols:3">
-          <li><b>Cut legacy features instead of porting them.</b> Product managers and squad leads pushed hard for 1:1 feature parity to keep power users happy. I held the line on strict deprecation and backed it with rapid qualitative testing, which showed leadership that legacy setting clutter was the main source of user confusion and negative reviews. We sunset the low-value controls and simplified the core information architecture.</li>
+          <li><b>Choose what to keep.</b> Each squad wanted familiar settings carried over. We asked customers to pick the most and least important features in small groups. Their rankings gave us a shared backlog and a reason to retire low-value controls.</li>
           <li><b>Organize around family profiles, not devices.</b> Location, place alerts, safety check-ins, group communication and driving insights all hang off a person, so the app still makes sense when a child changes phones or gets a watch.</li>
           <li><b>Set feature depth by age and role.</b> Each capability surfaces at the depth that fits the member: tight controls for a young child, lighter check-ins and driving insights for a teen.</li>
         </ol>
@@ -386,20 +450,20 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
       <section class="case-block case-outcome">
         <h2 class="kicker">Outcome</h2>
         <div class="case-stats">
-          <div><b>+19 pts</b><span>NPS swing in 12 months, launch to launch</span></div>
+          <div><b>5 apps</b><span>Combined into one</span></div>
           <div><b>4.4–4.8★</b><span>App store ratings</span></div>
-          <div><b>Net growth</b><span>New activations outpaced cancellations</span></div>
+
         </div>
-        <p class="outcome">Measured launch to launch over 12 months, combined NPS rose nearly 20 points, with iOS leading. Simpler onboarding and a cleaner daily experience drove the recovery, and new activations outpaced cancellations, so more families joined than left.</p>
+        <p class="outcome">Parents could check locations and alerts in one place. Over 12 months, NPS rose about 20 points.</p>
       </section>
       <div class="case-links">
-        <div class="links"><a href="../../assets/pdf/verizon-family-summary.pdf" data-goatcounter-click="pdf-verizon-family-summary" data-goatcounter-title="Verizon Family case study summary PDF" target="_blank" rel="noopener">Case study summary (PDF) ↗</a><a href="../../assets/pdf/verizon-family-case-study.pdf" data-goatcounter-click="pdf-verizon-family" data-goatcounter-title="Verizon Family case study PDF" target="_blank" rel="noopener">Full case study (PDF) ↗</a></div>
-        <p class="link-note">The summary is open to everyone. The full case study is Verizon-confidential, so it needs a password. It's in my application materials, or ask me for it by <a href="mailto:rick.hollandsworth@outlook.com?subject=Case%20study%20password%20request" data-goatcounter-click="password-request-email" data-goatcounter-title="Password request: email">email</a> or <a href="https://www.linkedin.com/in/rickhollandsworth/" target="_blank" rel="noopener" data-goatcounter-click="password-request-linkedin" data-goatcounter-title="Password request: LinkedIn">LinkedIn message</a>.</p>
+        <div class="links"><a href="../../assets/pdf/verizon-family-summary.pdf" data-goatcounter-click="pdf-verizon-family-summary" data-goatcounter-title="Verizon Family case study summary PDF" target="_blank" rel="noopener">Case study summary (PDF) ↗</a><a href="../../assets/pdf/verizon-family-case-study.pdf" data-goatcounter-click="pdf-verizon-family" data-goatcounter-title="Verizon Family case study PDF" target="_blank" rel="noopener">Full case study (protected PDF)</a></div>
+        <p class="link-note">The one-page summary is public. The full PDF requires a password. Request access by <a href="mailto:rick.hollandsworth@outlook.com?subject=Case%20study%20password%20request" data-goatcounter-click="password-request-email" data-goatcounter-title="Password request: email">email</a> or <a href="https://www.linkedin.com/in/rickhollandsworth/" target="_blank" rel="noopener" data-goatcounter-click="password-request-linkedin" data-goatcounter-title="Password request: LinkedIn">LinkedIn message</a>.</p>
       </div>
     </article>
     <nav class="case-nav" aria-label="More case studies">
-  <a class="case-nav-prev" href="../finfront/"><span>Previous case study</span><b>FinFront UI SDK</b></a>
-  <a class="case-nav-next" href="../gizmo-watch/"><span>Next case study</span><b>Verizon Gizmo Watch</b></a>
+  <a class="case-nav-prev" href="../../#work"><span>Back to</span><b>All work</b></a>
+  <a class="case-nav-next" href="../ebs/"><span>Next case study</span><b>One screen for spot and forwards</b></a>
 </nav>
   </div>
 </section>
@@ -407,7 +471,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 <section class="block contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 id="contact-title">Let's talk.</h2>
-    <p class="sub">Open to Staff, Principal, Lead and Director product design roles, and to consulting engagements. Available to travel for meetings and events as needed.</p>
+    <p class="sub">I’m open to full-time and contract roles in product design at the Senior, Staff and Principal levels.</p>
     <dl>
       <div><dt>Email</dt><dd><a href="mailto:rick.hollandsworth@outlook.com" data-goatcounter-click="contact-email" data-goatcounter-title="Email link">rick.hollandsworth@outlook.com</a></dd></div>
       <div><dt>Phone</dt><dd><a href="tel:+12014045031" data-goatcounter-click="contact-phone" data-goatcounter-title="Phone link">+1 (201) 404-5031</a></dd></div>
@@ -435,6 +499,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 <script src="../../assets/js/motion.js" defer></script>
 <script src="../../assets/js/media.js" defer></script>
 <script src="../../assets/js/type.js" defer></script>
+<script src="../../assets/js/portfolio.js" defer></script>
 <!-- analytics -->
 <script>
   // Count visits only on the live site, not local files or previews.

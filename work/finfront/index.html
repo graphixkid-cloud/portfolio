@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FinFront UI SDK fintech design system · Case study · Rick Hollandsworth</title>
-<meta name="description" content="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, built Claude-first by Rick Hollandsworth.">
+<meta name="description" content="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, designed by Rick Hollandsworth with AI-assisted implementation.">
 <meta name="author" content="Rick Hollandsworth">
 <link rel="canonical" href="https://rickhollandsworth.com/work/finfront/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rickhollandsworth.com/work/finfront/">
 <meta property="og:title" content="FinFront UI SDK fintech design system · Case study · Rick Hollandsworth">
-<meta property="og:description" content="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, built Claude-first by Rick Hollandsworth.">
+<meta property="og:description" content="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, designed by Rick Hollandsworth with AI-assisted implementation.">
 <meta property="og:image" content="https://rickhollandsworth.com/assets/img/og-finfront.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FinFront UI SDK fintech design system · Case study · Rick Hollandsworth">
-<meta name="twitter:description" content="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, built Claude-first by Rick Hollandsworth.">
+<meta name="twitter:description" content="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, designed by Rick Hollandsworth with AI-assisted implementation.">
 <meta name="twitter:image" content="https://rickhollandsworth.com/assets/img/og-finfront.jpg">
 <script type="application/ld+json">
 {
@@ -29,7 +29,7 @@
    "@id": "https://rickhollandsworth.com/work/finfront/#case-study",
    "headline": "FinFront UI SDK fintech design system · Case study",
    "name": "FinFront UI SDK",
-   "description": "A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, built Claude-first by Rick Hollandsworth.",
+   "description": "A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, designed by Rick Hollandsworth with AI-assisted implementation.",
    "url": "https://rickhollandsworth.com/work/finfront/",
    "image": "https://rickhollandsworth.com/assets/img/og-finfront.jpg",
    "inLanguage": "en",
@@ -133,7 +133,7 @@ p{margin:0}
 }
 
 /* Hero */
-.hero{position:relative;background:var(--night) url("assets/img/hero.webp") center right/cover no-repeat;color:var(--night-ink)}
+.hero{position:relative;background:var(--night) url("/assets/img/hero.webp") center right/cover no-repeat;color:var(--night-ink)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,20,24,.96) 0%,rgba(16,20,24,.86) 45%,rgba(16,20,24,.55) 100%)}
 .hero .wrap{position:relative;padding-block:clamp(56px,9vw,112px) clamp(40px,6vw,72px)}
 .hero .label{color:#9fbbd6}
@@ -328,6 +328,69 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .m-run{transition:none!important}
 @media print{.m-anim{opacity:1!important;visibility:visible!important;transform:none!important}.scroll-progress{display:none}}
+/* Portfolio and audience landing pages */
+.hero{background:#111c28;overflow:hidden}
+.hero::before{background:radial-gradient(ellipse at 82% 60%,#2c4966 0,transparent 54%),linear-gradient(110deg,#101418 8%,#152437)}
+.hero .front{display:grid;grid-template-columns:1.07fr 1fr;gap:4%;align-items:center;padding-block:clamp(42px,5.1vw,78px)}
+.hero h1{font-size:clamp(2.7rem,4.9vw,4.15rem);max-width:19ch;line-height:1.02;margin-top:15px;letter-spacing:-.02em}
+.hero .lede{font-size:clamp(1.06rem,1.5vw,1.23rem);line-height:1.46;color:#d6e0e9;margin-top:20px;max-width:52ch}
+.label,.nav a,.menu-btn{font-size:.94rem}
+.hero-actions{margin-top:26px}
+.hero :focus-visible,.contact :focus-visible{outline-color:#f8d9a9}
+.stage{position:relative;aspect-ratio:1.26;isolation:isolate}
+.stage img{position:absolute;filter:drop-shadow(0 18px 20px #040c1899)}
+.stage .desk{width:94%;top:3%;right:0;border:5px solid #090f16;border-radius:10px;transform:perspective(1000px) rotateY(-9deg) rotateZ(2deg)}
+.stage .phones{width:96%;bottom:1%;left:-3%}
+.stage-main{width:100%;inset:0;margin:auto;border-radius:6px}
+.stage.consumer{display:flex;align-items:center}
+.stage.consumer .stage-main{width:112%;max-width:112%;left:-6%}
+#work{padding-block:clamp(30px,3vw,52px) 55px}
+#work .section-head{align-items:center;margin-bottom:28px;padding-bottom:16px}
+.lenses{display:flex;flex-wrap:wrap;gap:0 24px}
+.lenses a{min-height:44px;display:inline-flex;align-items:center;font-size:1rem;color:var(--ink-2);font-weight:500;text-decoration:none}
+.lenses a:hover,.lenses a[aria-current]{color:var(--accent-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.portfolio-grid .case-card{padding:0 0 32px;margin:0;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--rule)}
+.case-card .case-intro{display:flex;flex-direction:column;align-items:stretch;gap:23px;height:100%}
+.case-card .case-hero{order:-1}
+.case-card .case-summary{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.case-card .case-summary h3{font-size:clamp(2rem,3vw,2.55rem);margin-top:8px}
+.case-card .case-num{color:var(--accent-strong);text-transform:uppercase;letter-spacing:.1em}
+.case-card .thesis{font:400 1.12rem/1.48 var(--font-body);margin:12px 0 22px;text-wrap:pretty}
+.case-card .btn{margin-top:auto}
+.case-card figcaption{display:none}
+.case-card .shot{border-radius:12px;background:#dce6ee}
+#verizon-family.case-card .shot{background:linear-gradient(135deg,#f7e4dc,#efc0c0)}
+#ebs.case-card .shot{background:linear-gradient(140deg,#c4dbe8,#92b4d7)}
+#finfront.case-card .shot{background:#d4d5ec}
+.case-card .shot img,.case-card .shot video{filter:drop-shadow(0 7px 9px #0e233128)}
+.case-card#verizon-family .shot img{inset:auto 0 0;width:100%;height:auto}
+.case-card#ebs .shot img{inset:auto 6% -6%;width:88%;height:auto;border-radius:5px}
+.case-hero .shot.dialogue{background:linear-gradient(130deg,#243f55,#121e2f);display:grid;place-items:center;padding:18px;min-height:248px;aspect-ratio:auto}
+.case-card .shot.dialogue{aspect-ratio:16/9}
+.exchange{max-width:385px;width:98%;font:400 1rem/1.35 var(--font-body);color:white;display:grid;gap:10px}
+.exchange>span,.exchange>strong{font-size:.875rem;color:#c4d8ee}
+.exchange>p{background:#416793;border-radius:15px 15px 2px 15px;padding:9px 14px;margin-left:9%;color:white}
+.exchange>div{display:flex;align-items:flex-start;gap:10px}
+.dialogue .exchange img{position:static;width:34px;height:34px;border-radius:50%;flex:none}
+.exchange strong{margin-left:44px}
+.adoption{grid-column:1/-1;max-width:72ch}.adoption p{margin:12px 0}
+button[data-open-assistant]{border:none;cursor:pointer;margin:0 16px 8px 0}
+button[hidden]{display:none!important}
+.case-stats b{white-space:normal}
+@media(max-width:900px){.hero .front{grid-template-columns:1.15fr 1fr}.portfolio-grid{gap:32px 22px}.case-card .shot.dialogue{aspect-ratio:auto}.brand span span{font-size:.81rem}}
+@media(max-width:740px){
+.hero .front{display:block;padding-block:34px 0}.hero h1{font-size:clamp(2.37rem,9.8vw,3.35rem);margin-top:12px}
+.hero .lede{margin-top:16px;font-size:1.05rem}.hero-actions{margin-top:20px;gap:10px}.hero-actions .btn{padding:15px 13px;font-size:.875rem;letter-spacing:.08em}
+.stage{width:min(92%,410px);aspect-ratio:1.9;margin:24px auto 0}
+.stage .desk{width:76%;right:5%}.stage .phones{width:87%;left:0;bottom:-6%}
+.stage-main{width:86%;top:0;bottom:auto}.stage.consumer .stage-main{top:auto;bottom:0}
+.portfolio-grid{grid-template-columns:1fr}.lenses{gap:0 16px}.lenses a{font-size:.98rem}
+#work .section-head{gap:7px;margin-bottom:20px;padding-bottom:8px}.case-card .case-intro{gap:18px}
+.case-card .thesis{font-size:1.06rem}.case-hero .shot.dialogue{padding:17px 14px}
+.site-header .brand b{font-size:.97rem}.brand span span{font-size:.75rem}.brand{gap:8px}.menu-btn{min-height:44px}
+}
+
 </style>
 <link rel="stylesheet" href="../../assets/css/ask.css">
 </head>
@@ -358,9 +421,9 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
     <article class="case" id="finfront">
       <div class="case-intro">
         <div class="case-summary">
-          <span class="case-num">01 · Self-directed, 2026</span>
+          <span class="case-num">Self-directed, 2026</span>
           <h1 class="case-title">FinFront UI SDK</h1>
-          <p class="thesis">One designer, five financial verticals, 75 components, and no room for drift between the docs and the product. Built Claude-first.</p>
+          <p class="thesis">I designed 75 components for five fintech prototypes and used Claude Code to test how the patterns worked across different desks.</p>
         </div>
         <div class="case-hero media">
           <figure><div class="shot"><video poster="../../assets/img/finfront-fx-terminal-poster.webp" width="1200" height="700" autoplay muted loop playsinline aria-label="FinFront FX Terminal: multi-pair spot and forwards trading screen updating live"><source src="../../assets/video/finfront-fx-terminal.webm" type="video/webm"><source src="../../assets/video/finfront-fx-terminal.mp4" type="video/mp4"></video></div></figure>
@@ -394,7 +457,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
         <figure><div class="shot"><video poster="../../assets/img/finfront-library-poster.webp" width="592" height="376" autoplay muted loop playsinline preload="metadata" aria-label="FinFront design library: switching from light to dark theme and scrolling through typography, buttons, toggles, KPI tiles, meters, modals and the AI assistant panel"><source src="../../assets/video/finfront-library.webm" type="video/webm"><source src="../../assets/video/finfront-library.mp4" type="video/mp4"></video></div><figcaption>Design library · Light and dark themes from one token set</figcaption></figure>
       </div>
       <section class="case-block case-outcome">
-        <h2 class="kicker">Outcome</h2>
+        <h2 class="kicker">What the first prototype missed</h2><p>The assistant could deliver an answer, but what if a trader interrupted it? I specified that Stop replaces Send during a request, a failed response offers Retry, and a stopped response shows when the data was read. I reviewed later builds with a 23-question checklist.</p></section><section class="case-block"><h2 class="kicker">Outcome</h2>
         <div class="case-stats">
           <div><b>75</b><span>Live, documented components</span></div>
           <div><b>5</b><span>Working sector prototypes</span></div>
@@ -412,8 +475,8 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
       </div>
     </article>
     <nav class="case-nav" aria-label="More case studies">
-  <a class="case-nav-prev" href="../../#work"><span>Back to</span><b>All work</b></a>
-  <a class="case-nav-next" href="../verizon-family/"><span>Next case study</span><b>Verizon Family</b></a>
+  <a class="case-nav-prev" href="../ebs/"><span>Previous case study</span><b>One screen for spot and forwards</b></a>
+  <a class="case-nav-next" href="../portfolio-assistant/"><span>Next case study</span><b>Portfolio Assistant</b></a>
 </nav>
   </div>
 </section>
@@ -421,7 +484,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 <section class="block contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 id="contact-title">Let's talk.</h2>
-    <p class="sub">Open to Staff, Principal, Lead and Director product design roles, and to consulting engagements. Available to travel for meetings and events as needed.</p>
+    <p class="sub">I’m open to full-time and contract roles in product design at the Senior, Staff and Principal levels.</p>
     <dl>
       <div><dt>Email</dt><dd><a href="mailto:rick.hollandsworth@outlook.com" data-goatcounter-click="contact-email" data-goatcounter-title="Email link">rick.hollandsworth@outlook.com</a></dd></div>
       <div><dt>Phone</dt><dd><a href="tel:+12014045031" data-goatcounter-click="contact-phone" data-goatcounter-title="Phone link">+1 (201) 404-5031</a></dd></div>
@@ -449,6 +512,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 <script src="../../assets/js/motion.js" defer></script>
 <script src="../../assets/js/media.js" defer></script>
 <script src="../../assets/js/type.js" defer></script>
+<script src="../../assets/js/portfolio.js" defer></script>
 <!-- analytics -->
 <script>
   // Count visits only on the live site, not local files or previews.

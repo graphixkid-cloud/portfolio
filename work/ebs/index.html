@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EBS BrokerTec FX trading platform · UX case study · Rick Hollandsworth</title>
-<meta name="description" content="One HTML5 trading screen for EBS Market spot and EBS Direct FX Forwards, validated with traders in London and New York: 10,000 institutional users and a $41.8B record day on EBS Direct.">
+<meta name="description" content="How I designed a shared trading screen for spot and forwards at EBS BrokerTec.">
 <meta name="author" content="Rick Hollandsworth">
 <link rel="canonical" href="https://rickhollandsworth.com/work/ebs/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rickhollandsworth.com/work/ebs/">
 <meta property="og:title" content="EBS BrokerTec FX trading platform · UX case study · Rick Hollandsworth">
-<meta property="og:description" content="One HTML5 trading screen for EBS Market spot and EBS Direct FX Forwards, validated with traders in London and New York: 10,000 institutional users and a $41.8B record day on EBS Direct.">
+<meta property="og:description" content="How I designed a shared trading screen for spot and forwards at EBS BrokerTec.">
 <meta property="og:image" content="https://rickhollandsworth.com/assets/img/og-ebs.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EBS BrokerTec FX trading platform · UX case study · Rick Hollandsworth">
-<meta name="twitter:description" content="One HTML5 trading screen for EBS Market spot and EBS Direct FX Forwards, validated with traders in London and New York: 10,000 institutional users and a $41.8B record day on EBS Direct.">
+<meta name="twitter:description" content="How I designed a shared trading screen for spot and forwards at EBS BrokerTec.">
 <meta name="twitter:image" content="https://rickhollandsworth.com/assets/img/og-ebs.jpg">
 <script type="application/ld+json">
 {
@@ -29,7 +29,7 @@
    "@id": "https://rickhollandsworth.com/work/ebs/#case-study",
    "headline": "EBS BrokerTec FX trading platform · UX case study",
    "name": "One screen for spot and forwards",
-   "description": "One HTML5 trading screen for EBS Market spot and EBS Direct FX Forwards, validated with traders in London and New York: 10,000 institutional users and a $41.8B record day on EBS Direct.",
+   "description": "How I designed a shared trading screen for spot and forwards at EBS BrokerTec.",
    "url": "https://rickhollandsworth.com/work/ebs/",
    "image": "https://rickhollandsworth.com/assets/img/og-ebs.jpg",
    "inLanguage": "en",
@@ -133,7 +133,7 @@ p{margin:0}
 }
 
 /* Hero */
-.hero{position:relative;background:var(--night) url("assets/img/hero.webp") center right/cover no-repeat;color:var(--night-ink)}
+.hero{position:relative;background:var(--night) url("/assets/img/hero.webp") center right/cover no-repeat;color:var(--night-ink)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,20,24,.96) 0%,rgba(16,20,24,.86) 45%,rgba(16,20,24,.55) 100%)}
 .hero .wrap{position:relative;padding-block:clamp(56px,9vw,112px) clamp(40px,6vw,72px)}
 .hero .label{color:#9fbbd6}
@@ -328,6 +328,69 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .m-run{transition:none!important}
 @media print{.m-anim{opacity:1!important;visibility:visible!important;transform:none!important}.scroll-progress{display:none}}
+/* Portfolio and audience landing pages */
+.hero{background:#111c28;overflow:hidden}
+.hero::before{background:radial-gradient(ellipse at 82% 60%,#2c4966 0,transparent 54%),linear-gradient(110deg,#101418 8%,#152437)}
+.hero .front{display:grid;grid-template-columns:1.07fr 1fr;gap:4%;align-items:center;padding-block:clamp(42px,5.1vw,78px)}
+.hero h1{font-size:clamp(2.7rem,4.9vw,4.15rem);max-width:19ch;line-height:1.02;margin-top:15px;letter-spacing:-.02em}
+.hero .lede{font-size:clamp(1.06rem,1.5vw,1.23rem);line-height:1.46;color:#d6e0e9;margin-top:20px;max-width:52ch}
+.label,.nav a,.menu-btn{font-size:.94rem}
+.hero-actions{margin-top:26px}
+.hero :focus-visible,.contact :focus-visible{outline-color:#f8d9a9}
+.stage{position:relative;aspect-ratio:1.26;isolation:isolate}
+.stage img{position:absolute;filter:drop-shadow(0 18px 20px #040c1899)}
+.stage .desk{width:94%;top:3%;right:0;border:5px solid #090f16;border-radius:10px;transform:perspective(1000px) rotateY(-9deg) rotateZ(2deg)}
+.stage .phones{width:96%;bottom:1%;left:-3%}
+.stage-main{width:100%;inset:0;margin:auto;border-radius:6px}
+.stage.consumer{display:flex;align-items:center}
+.stage.consumer .stage-main{width:112%;max-width:112%;left:-6%}
+#work{padding-block:clamp(30px,3vw,52px) 55px}
+#work .section-head{align-items:center;margin-bottom:28px;padding-bottom:16px}
+.lenses{display:flex;flex-wrap:wrap;gap:0 24px}
+.lenses a{min-height:44px;display:inline-flex;align-items:center;font-size:1rem;color:var(--ink-2);font-weight:500;text-decoration:none}
+.lenses a:hover,.lenses a[aria-current]{color:var(--accent-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.portfolio-grid .case-card{padding:0 0 32px;margin:0;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--rule)}
+.case-card .case-intro{display:flex;flex-direction:column;align-items:stretch;gap:23px;height:100%}
+.case-card .case-hero{order:-1}
+.case-card .case-summary{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.case-card .case-summary h3{font-size:clamp(2rem,3vw,2.55rem);margin-top:8px}
+.case-card .case-num{color:var(--accent-strong);text-transform:uppercase;letter-spacing:.1em}
+.case-card .thesis{font:400 1.12rem/1.48 var(--font-body);margin:12px 0 22px;text-wrap:pretty}
+.case-card .btn{margin-top:auto}
+.case-card figcaption{display:none}
+.case-card .shot{border-radius:12px;background:#dce6ee}
+#verizon-family.case-card .shot{background:linear-gradient(135deg,#f7e4dc,#efc0c0)}
+#ebs.case-card .shot{background:linear-gradient(140deg,#c4dbe8,#92b4d7)}
+#finfront.case-card .shot{background:#d4d5ec}
+.case-card .shot img,.case-card .shot video{filter:drop-shadow(0 7px 9px #0e233128)}
+.case-card#verizon-family .shot img{inset:auto 0 0;width:100%;height:auto}
+.case-card#ebs .shot img{inset:auto 6% -6%;width:88%;height:auto;border-radius:5px}
+.case-hero .shot.dialogue{background:linear-gradient(130deg,#243f55,#121e2f);display:grid;place-items:center;padding:18px;min-height:248px;aspect-ratio:auto}
+.case-card .shot.dialogue{aspect-ratio:16/9}
+.exchange{max-width:385px;width:98%;font:400 1rem/1.35 var(--font-body);color:white;display:grid;gap:10px}
+.exchange>span,.exchange>strong{font-size:.875rem;color:#c4d8ee}
+.exchange>p{background:#416793;border-radius:15px 15px 2px 15px;padding:9px 14px;margin-left:9%;color:white}
+.exchange>div{display:flex;align-items:flex-start;gap:10px}
+.dialogue .exchange img{position:static;width:34px;height:34px;border-radius:50%;flex:none}
+.exchange strong{margin-left:44px}
+.adoption{grid-column:1/-1;max-width:72ch}.adoption p{margin:12px 0}
+button[data-open-assistant]{border:none;cursor:pointer;margin:0 16px 8px 0}
+button[hidden]{display:none!important}
+.case-stats b{white-space:normal}
+@media(max-width:900px){.hero .front{grid-template-columns:1.15fr 1fr}.portfolio-grid{gap:32px 22px}.case-card .shot.dialogue{aspect-ratio:auto}.brand span span{font-size:.81rem}}
+@media(max-width:740px){
+.hero .front{display:block;padding-block:34px 0}.hero h1{font-size:clamp(2.37rem,9.8vw,3.35rem);margin-top:12px}
+.hero .lede{margin-top:16px;font-size:1.05rem}.hero-actions{margin-top:20px;gap:10px}.hero-actions .btn{padding:15px 13px;font-size:.875rem;letter-spacing:.08em}
+.stage{width:min(92%,410px);aspect-ratio:1.9;margin:24px auto 0}
+.stage .desk{width:76%;right:5%}.stage .phones{width:87%;left:0;bottom:-6%}
+.stage-main{width:86%;top:0;bottom:auto}.stage.consumer .stage-main{top:auto;bottom:0}
+.portfolio-grid{grid-template-columns:1fr}.lenses{gap:0 16px}.lenses a{font-size:.98rem}
+#work .section-head{gap:7px;margin-bottom:20px;padding-bottom:8px}.case-card .case-intro{gap:18px}
+.case-card .thesis{font-size:1.06rem}.case-hero .shot.dialogue{padding:17px 14px}
+.site-header .brand b{font-size:.97rem}.brand span span{font-size:.75rem}.brand{gap:8px}.menu-btn{min-height:44px}
+}
+
 </style>
 <link rel="stylesheet" href="../../assets/css/ask.css">
 </head>
@@ -358,9 +421,9 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
     <article class="case" id="ebs">
       <div class="case-intro">
         <div class="case-summary">
-          <span class="case-num">05 · EBS BrokerTec (now CME Group)</span>
+          <span class="case-num">EBS BrokerTec (now CME Group)</span>
           <h1 class="case-title">One screen for spot and forwards</h1>
-          <p class="thesis">An HTML5 trading screen that brought EBS Market spot and the new EBS Direct FX Forwards into one place, validated on the trading floor.</p>
+          <p class="thesis">I put spot and forwards on one screen so traders could enter an order while watching prices move across other currency pairs.</p>
         </div>
         <div class="case-hero media">
           <figure><div class="shot"><img src="../../assets/img/ebs-after.webp" alt="Redesigned HTML5 trading screen with blue EBS Market spot price cards and green EBS Direct bilateral price cards" width="1545" height="1018" loading="lazy"></div><figcaption>After · EBS Market spot (blue) and EBS Direct forwards (green) on one screen</figcaption></figure>
@@ -368,7 +431,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
       </div>
       <dl class="meta">
         <div><dt>My role</dt><dd>Senior User Experience Designer, 2012–2017. Embedded with trading product and platform engineering; designed the new HTML5 trading front end.</dd></div>
-        <div><dt>Scale</dt><dd>EBS averaged roughly $75B–$97B a day while I was there, with a $200B day after the Brexit&nbsp;vote.<br>EBS Direct, on top of that, grew from about $10B a day by 2017 to a $41.8B single-day record in&nbsp;2024</dd></div>
+        <div><dt>Discovery</dt><dd>Our team interviewed traders. I worked with the CTO to refine the trading screen.</dd></div>
       </dl>
       <section class="case-block">
         <h2 class="kicker">The problem</h2>
@@ -379,9 +442,9 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
         <ol class="decisions" style="--cols:3">
           <li><b>Put both markets on one screen.</b> Blue price cards carry EBS Market spot; green cards carry EBS Direct bilateral liquidity. Traders read both sources side by side without switching applications.</li>
           <li><b>Lay out the screen by the trader's scan path.</b> High-density pricing grids, depth ladders and order entry are placed for peripheral reading, so a trader can watch several pairs while acting on one.</li>
-          <li><b>Redesign iceberg orders for speed.</b> Traders slice, hide and execute large-block spot orders through high-density tiles and hotkeys instead of a multi-step modal. This workflow drove a 30% acceleration in Spot FX on roughly $75B–$97B average daily&nbsp;volume.</li>
+          <li><b>Redesign iceberg orders for speed.</b> Traders slice, hide and execute large-block spot orders through high-density tiles and hotkeys instead of a multi-step modal.</li>
           <li><b>Turn multi-leg tickets into one action.</b> Forward and swap quotes that took a phone call or chat thread and a multi-field ticket became single-click responses and custom hotkeys.</li>
-          <li><b>Build the safety rails into the ticket.</b> Automated pre-trade credit checks, pre-populated deal templates and strict tolerance bounds replaced manual entry, removing the source of fat-finger errors on multi-million-dollar notionals.</li>
+          <li><b>Build the safety rails into the ticket.</b> Automated pre-trade credit checks, pre-populated deal templates and strict tolerance bounds replaced manual entry to help prevent entry errors.</li>
         </ol>
       </section>
       <section class="case-block">
@@ -397,19 +460,19 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
       <section class="case-block case-outcome">
         <h2 class="kicker">Outcome</h2>
         <div class="case-stats">
-          <div><b>$41.8B</b><span>EBS Direct single-day record (2024), up from $10B a day in 2017</span></div>
-          <div><b>10,000</b><span>Active institutional users</span></div>
-          <div><b>30%</b><span>Spot FX acceleration from the iceberg redesign</span></div>
+          <div><b>1 click</b><span>To respond to a forward quote</span></div>
+          <div><b>5 years</b><span>Best Broker for Spot FX</span></div>
+
         </div>
-        <p class="outcome">The platform quickly reached 10,000 active institutional users across tier-1 market-making banks and liquidity providers. Single-click quotes and hotkeys replaced phone and chat negotiation, automated credit checks removed manual ticket errors, and EBS won "Best Broker for Spot FX" five years in a row.</p>
+        <p class="outcome">Traders could respond to a forward quote in one click and manage iceberg orders from the trading screen. EBS won “Best Broker for Spot FX” five years in a row.</p>
       </section>
       <div class="case-links">
-        <div class="links"><a href="../../assets/pdf/ebs-case-study.pdf" data-goatcounter-click="pdf-ebs" data-goatcounter-title="EBS case study PDF" target="_blank" rel="noopener">Full case study (PDF) ↗</a></div>
+        <div class="links"><a href="../../assets/pdf/ebs-case-study.pdf" data-goatcounter-click="pdf-ebs" data-goatcounter-title="EBS case study PDF" target="_blank" rel="noopener">Full case study (PDF)</a> <a href="mailto:rick.hollandsworth@outlook.com?subject=EBS%20case%20study%20access">Request access</a></div>
       </div>
     </article>
     <nav class="case-nav" aria-label="More case studies">
-  <a class="case-nav-prev" href="../care-smart/"><span>Previous case study</span><b>Verizon Care Smart</b></a>
-  <a class="case-nav-next" href="../../#work"><span>Back to</span><b>All work</b></a>
+  <a class="case-nav-prev" href="../verizon-family/"><span>Previous case study</span><b>Verizon Family</b></a>
+  <a class="case-nav-next" href="../finfront/"><span>Next case study</span><b>FinFront UI SDK</b></a>
 </nav>
   </div>
 </section>
@@ -417,7 +480,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 <section class="block contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 id="contact-title">Let's talk.</h2>
-    <p class="sub">Open to Staff, Principal, Lead and Director product design roles, and to consulting engagements. Available to travel for meetings and events as needed.</p>
+    <p class="sub">I’m open to full-time and contract roles in product design at the Senior, Staff and Principal levels.</p>
     <dl>
       <div><dt>Email</dt><dd><a href="mailto:rick.hollandsworth@outlook.com" data-goatcounter-click="contact-email" data-goatcounter-title="Email link">rick.hollandsworth@outlook.com</a></dd></div>
       <div><dt>Phone</dt><dd><a href="tel:+12014045031" data-goatcounter-click="contact-phone" data-goatcounter-title="Phone link">+1 (201) 404-5031</a></dd></div>
@@ -445,6 +508,7 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 <script src="../../assets/js/motion.js" defer></script>
 <script src="../../assets/js/media.js" defer></script>
 <script src="../../assets/js/type.js" defer></script>
+<script src="../../assets/js/portfolio.js" defer></script>
 <!-- analytics -->
 <script>
   // Count visits only on the live site, not local files or previews.

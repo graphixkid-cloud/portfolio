@@ -15,6 +15,7 @@ index.html, so a style or header change there carries over the next time this ru
 Run from the repository root:  python3 _tools/build_pages.py
 """
 import html, json, re, sys
+import audiences
 from datetime import date
 from pathlib import Path
 
@@ -25,10 +26,10 @@ TODAY = date.today().isoformat()
 CASES = [
     dict(slug="finfront",
          title="FinFront UI SDK fintech design system · Case study",
-         description="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, built Claude-first by Rick Hollandsworth."),
+         description="A 75-component fintech design system across five financial verticals, with live documentation and working prototypes, designed by Rick Hollandsworth with AI-assisted implementation."),
     dict(slug="verizon-family",
          title="Verizon Family app redesign · UX case study",
-         description="How Rick Hollandsworth led a 30-person design organization to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year."),
+         description="How Rick Hollandsworth led five squads to consolidate five Verizon family apps into one, turning NPS around by nearly 20 points in a year."),
     dict(slug="gizmo-watch",
          title="Verizon Gizmo Watch kids' smartwatch · UX case study",
          description="Designing a smartwatch worn by a six-year-old and trusted by a parent: on-watch UX, the GizmoHub companion app and award-winning child-safety design."),
@@ -37,8 +38,11 @@ CASES = [
          description="A smartwatch and family app that give older adults independence and their families reassurance: radically simple watch UX, an intentional Get Help slider and fall detection."),
     dict(slug="ebs",
          title="EBS BrokerTec FX trading platform · UX case study",
-         description="One HTML5 trading screen for EBS Market spot and EBS Direct FX Forwards, validated with traders in London and New York: 10,000 institutional users and a $41.8B record day on EBS Direct.")
+         description="How I designed a shared trading screen for spot and forwards at EBS BrokerTec.")
 ]
+
+CASES.append(dict(slug="portfolio-assistant",title="Portfolio Assistant · Designing a verifiable AI answer",description="How Rick built a live portfolio assistant that connects hiring teams with public case studies, feedback and direct contact."))
+CASES.sort(key=lambda c: audiences.audiences[""][3].split().index(c["slug"]))
 
 # Standalone resource pages: _tools/pages/<slug>.html -> <slug>/index.html (same shell as the case pages).
 PAGES = [
@@ -49,7 +53,8 @@ PAGES = [
 
 PDFS = {  # path: lastmod
     "assets/pdf/ai-guardrails-checklist.pdf": "2026-10-27",
-    "assets/pdf/rick-hollandsworth-resume.pdf": "2026-10-18",
+    "assets/pdf/rick-hollandsworth-resume.pdf": "2026-12-18",
+    **{f"assets/pdf/rick-hollandsworth-{key}.pdf": "2026-12-18" for key in audiences.audiences if key},
     "assets/pdf/ebs-case-study.pdf": "2026-10-01",
     "assets/pdf/verizon-family-summary.pdf": "2026-12-05",
     "assets/pdf/finfront-overview.pdf": "2026-10-26",
@@ -88,7 +93,7 @@ def first(pattern, s, flags=re.S):
 
 def relink(fragment, prefix="../../"):
     """Make asset links work from /work/<slug>/ and point in-page anchors at the home page."""
-    fragment = re.sub(r'((?:src|href|poster)=")assets/', r'\1' + prefix + 'assets/', fragment)
+    fragment = re.sub(r'((?:src|href|poster)=")(assets|work|guardrails)/', r'\1' + prefix + r'\2/', fragment)
     fragment = re.sub(r'href="#(work|about|recommendations|contact|top)"', r'href="' + prefix + r'#\1"', fragment)
     return fragment
 
@@ -97,7 +102,7 @@ def main():
     index_path = ROOT / "index.html"
     home = index_path.read_text(encoding="utf-8")
 
-    style = between(home, "<style>", "</style>")
+    style = between(home, "<style>", "</style>").replace('url("assets/','url("/assets/')
     fonts = between(home, '<link rel="preconnect" href="https://fonts.googleapis.com">', "display=swap\">")
     header = between(home, '<header class="site-header">', "</header>")
     contact = between(home, '<section class="block contact" id="contact"', "</section>")
@@ -115,6 +120,7 @@ def main():
         h3 = first(r"<h3>(.*?)</h3>", art)
         hero_img = re.search(r'class="case-hero media">\s*<figure>.*?(?:src|poster)="assets/img/([^"]+)"', art, re.S).group(1)
         og = f"{SITE}/assets/img/og-{slug}.jpg"
+        if slug == "portfolio-assistant": og = SITE + "/assets/img/og.jpg"
         page_art = art.replace("<h3>", '<h1 class="case-title">').replace("</h3>", "</h1>")
         page_art = page_art.replace("<h4>", '<h2 class="kicker">').replace("</h4>", "</h2>")
         page_art = relink(page_art)
@@ -207,6 +213,7 @@ def main():
         slug = pg["slug"]; url = f"{SITE}/{slug}/"
         art = (ROOT / "_tools" / "pages" / f"{slug}.html").read_text(encoding="utf-8")
         h3 = first(r"<h3>(.*?)</h3>", art)
+        if slug == "portfolio-assistant": og = SITE + "/assets/img/og.jpg"
         page_art = art.replace("<h3>", '<h1 class="case-title">').replace("</h3>", "</h1>")
         page_art = page_art.replace("<h4>", '<h2 class="kicker">').replace("</h4>", "</h2>")
         page_art = re.sub(r'href="ai"', 'href="../ai"', relink(page_art, "../"))
@@ -290,8 +297,8 @@ def main():
           {num}
           <h3><a href="{link}">{h3}</a></h3>
           {thesis}
-          {stats.strip()}
-          <a class="btn btn-primary" href="{link}" data-goatcounter-click="open-case-{slug}" data-goatcounter-title="Open case study: {html.escape(html.unescape(h3))}">Read the case study <span aria-hidden="true">→</span></a>
+
+          <a class="btn btn-primary" aria-label="Read case study: {html.escape(html.unescape(h3))}" href="{link}" data-goatcounter-click="open-case-{slug}" data-goatcounter-title="Open case study: {html.escape(html.unescape(h3))}">Read case study</a>
         </div>
         <div class="case-hero media"><a href="{link}" tabindex="-1" aria-hidden="true">{hero}</a></div>
       </div>
@@ -310,8 +317,10 @@ def main():
     home = home[:i] + "\n" + ask_tag("", "home") + "\n" + home[j:]
     index_path.write_text(home, encoding="utf-8")
 
+    audiences.build(ROOT,home)
     # ---------- sitemap ----------
     urls = [(f"{SITE}/", TODAY)] + [(f"{SITE}/work/{c['slug']}/", TODAY) for c in CASES] + [(f"{SITE}/{pg['slug']}/", TODAY) for pg in PAGES] + [(f"{SITE}/{p}", d) for p, d in PDFS.items()]
+    urls.extend((f"{SITE}/{key}/", TODAY) for key in audiences.audiences if key)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d in urls:
         sm += ["  <url>", f"    <loc>{u}</loc>", f"    <lastmod>{d}</lastmod>", "  </url>"]
