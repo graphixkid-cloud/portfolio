@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 audiences={
- '':('Principal Product Designer · 15+ years','I design products that make complex decisions easier.','I led design across five squads to bring five apps together in Verizon Family. At EBS BrokerTec, I designed the screen traders use to watch prices and place orders.','verizon-family ebs finfront portfolio-assistant gizmo-watch care-smart','Selected work',''),
+ '':('Principal Product Designer · 15+ years','Clarity. Loyalty.<br>Growth.','I led design across five squads to bring five apps together in Verizon Family. At EBS BrokerTec, I designed the screen traders use to watch prices and place orders.','verizon-family ebs finfront portfolio-assistant gizmo-watch care-smart','Selected work',''),
  'consumer':('Consumer products · Mobile and wearables','One family, five apps, one shared view.','I led the design of Verizon Family. We organized alerts and locations around people, so a parent could find a child whether they carried a phone or wore a watch.','verizon-family gizmo-watch care-smart portfolio-assistant','Consumer product design','family'),
  'fintech':('Financial products · Institutional trading','Place an order without losing sight of the market.','I designed spot and forwards trading at EBS BrokerTec. I worked with traders and the CTO to put prices, orders and credit checks in one view.','ebs finfront portfolio-assistant verizon-family','Financial product design','ebs-after'),
  'ai-systems':('AI interfaces · Design systems','What happens when an AI answer stops halfway?','I designed interruption and recovery states for FinFront, a 75-component fintech prototype. I also shipped the assistant on this site so you can check its answers against my work.','finfront portfolio-assistant verizon-family ebs','AI and design systems','finfront-fx-terminal-poster')
@@ -12,14 +12,14 @@ audiences={
 def intro(key):
  tag,title,lede,order,heading,image=audiences[key]
  lead=order.split()[0]
- visual=f'<img class="stage-main" src="assets/img/{image}.webp" alt="{html.escape(heading)}" fetchpriority="high">' if key else '<img class="desk" src="assets/img/ebs-after.webp" alt="EBS trading screen" fetchpriority="high"><img class="phones" src="assets/img/family.webp" alt="Verizon Family mobile screens" fetchpriority="high">'
+ visual=f'<img class="stage-main" src="assets/img/{image}.webp" alt="{html.escape(heading)}" fetchpriority="high">' if key else '<img class="stage-main" src="assets/img/hero-trio.webp" width="1400" height="1000" alt="An EBS BrokerTec trading screen, the Verizon Family app on a phone and a Gizmo Watch on a video call" fetchpriority="high">'
  label={'':'Explore my work','fintech':'View EBS BrokerTec','consumer':'View Verizon Family','ai-systems':'View FinFront'}[key]
  href=f'work/{lead}/' if key else '#work'
  return f'''<section class="hero" aria-labelledby="hero-title">
  <div class="wrap front">
   <div class="intro-copy">
    <p class="label">{tag}</p>
-   <h1 id="hero-title">{title}</h1>
+   <h1 id="hero-title"{' class="statement"' if not key else ''}>{title}</h1>
    <p class="lede">{lede}</p>
    <div class="hero-actions"><a class="btn btn-light" href="{href}">{label}</a><a class="btn btn-ghost" href="assets/pdf/rick-hollandsworth-resume.pdf" data-goatcounter-click="pdf-resume" data-goatcounter-title="Résumé PDF" target="_blank" rel="noopener">View résumé</a></div>
   </div>
