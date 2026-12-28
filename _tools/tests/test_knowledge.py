@@ -14,7 +14,8 @@ def k():
 
 
 def test_contains_key_facts(k):
-    assert "$41.8B" in k and "30-person" in k and "4.4–4.8" in k
+    # Dec 18 2026: the assistant's content was narrowed to the public portfolio; $41.8B is no longer in it
+    assert "30-person" in k and "4.4–4.8" in k and "Best Broker" in k and "75 components" in k
 
 
 def test_leaves_out_confidential_verizon_counts(k):
@@ -30,7 +31,7 @@ def test_leaves_out_raw_verizon_nps_and_churn(k):
 
 
 def test_has_case_urls(k):
-    for slug in ["verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront"]:
+    for slug in ["verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "portfolio-assistant"]:
         assert f"https://rickhollandsworth.com/work/{slug}/" in k
 
 
@@ -62,7 +63,7 @@ def test_contact_included(k):
 
 
 def test_about_rick_included(k):
-    assert "Speaking Human" in k and "Additional background (approved by Rick)" in k
+    assert "Additional background (approved by Rick)" in k and "Finding relevant work" in k
     assert "editor note" not in k and "Approved by Rick (2026" not in k
     for private in ["908", "267-567", "917) 374", "horstfra", "mcgeebr", "phlpkm", "1995", "GPA", "Hybrid", "647.63", "$99M", "$35M", "$220M", "$514M", "$1B", "17.7M"]:
         assert private not in k, private
@@ -81,4 +82,4 @@ def test_write_knowledge_module(tmp_path):
     pages = json.loads(m.group(2))
     assert pages["home"]["url"] == "https://rickhollandsworth.com/"
     assert pages["ebs"]["url"] == "https://rickhollandsworth.com/work/ebs/"
-    assert set(pages) >= {"home", "verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront"}
+    assert set(pages) >= {"home", "verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "portfolio-assistant", "consumer", "fintech", "ai-systems"}
