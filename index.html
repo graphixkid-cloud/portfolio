@@ -382,6 +382,8 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 #verizon-family.case-card .shot{background:linear-gradient(135deg,#ecebe7,#d6d3cc)}
 #ebs.case-card .shot{background:linear-gradient(140deg,#c4dbe8,#92b4d7)}
 #finfront.case-card .shot{background:#d4d5ec}
+#tick-games .case-hero .shot{background:linear-gradient(135deg,#f5ecd9,#e9d9b8)}
+#tick-games .case-hero .shot img,#tick-games .case-hero .shot video{inset:0;width:100%;height:100%;border-radius:0}
 .case-card .shot img,.case-card .shot video{filter:drop-shadow(0 7px 9px #0e233128)}
 .case-card#verizon-family .shot img{inset:auto 0 0;width:100%;height:auto}
 .case-card#ebs .shot img{inset:auto 6% -6%;width:88%;height:auto;border-radius:5px}
@@ -393,6 +395,8 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 .exchange>div{display:flex;align-items:flex-start;gap:10px}
 .dialogue .exchange img{position:static;width:34px;height:34px;border-radius:50%;flex:none}
 .exchange strong{margin-left:44px}
+/* An odd last card spans the row, picture beside text, so the grid never ends on an empty cell */
+@media(min-width:741px){.portfolio-grid .case-card:last-child:nth-child(odd){grid-column:1/-1}.case-card:last-child:nth-child(odd) .case-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}.case-card:last-child:nth-child(odd) .case-summary .btn{margin-top:0}}
 .adoption{grid-column:1/-1;max-width:72ch}.adoption p{margin:12px 0}
 button[data-open-assistant]{border:none;cursor:pointer;margin:0 16px 8px 0}
 button[hidden]{display:none!important}
@@ -484,6 +488,19 @@ button[hidden]{display:none!important}
           <a class="btn btn-primary" aria-label="Read case study: One screen for spot and forwards" href="work/ebs/" data-goatcounter-click="open-case-ebs" data-goatcounter-title="Open case study: One screen for spot and forwards">Read case study</a>
         </div>
         <div class="case-hero media"><a href="work/ebs/" tabindex="-1" aria-hidden="true"><figure><div class="shot"><img src="assets/img/ebs-after.webp" alt="Redesigned HTML5 trading screen with blue EBS Market spot price cards and green EBS Direct bilateral price cards" width="1545" height="1018" loading="lazy"></div><figcaption>After · EBS Market spot (blue) and EBS Direct forwards (green) on one screen</figcaption></figure></a></div>
+      </div>
+    </article>
+
+    <article class="case case-card" id="tick-games">
+      <div class="case-intro">
+        <div class="case-summary">
+          <span class="case-num">Apple Watch app, 2026</span>
+          <h3><a href="work/tick-games/">Tick Games</a></h3>
+          <p class="thesis">I designed ten learning games for a child's Apple Watch, directed AI to write the code and shipped them on the App Store.</p>
+
+          <a class="btn btn-primary" aria-label="Read case study: Tick Games" href="work/tick-games/" data-goatcounter-click="open-case-tick-games" data-goatcounter-title="Open case study: Tick Games">Read case study</a>
+        </div>
+        <div class="case-hero media"><a href="work/tick-games/" tabindex="-1" aria-hidden="true"><figure><div class="shot"><img src="assets/img/tick-games.webp" alt="Four Tick Games on Apple Watch: Lighthouse Keeper, Bounce Bay, Shape Zap and Clockaroo" width="1920" height="1080" loading="lazy"></div></figure></a></div>
       </div>
     </article>
 

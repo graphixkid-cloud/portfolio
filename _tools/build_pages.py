@@ -41,8 +41,14 @@ CASES = [
          description="How I designed a shared trading screen for spot and forwards at EBS BrokerTec.")
 ]
 
+CASES.append(dict(slug="tick-games",title="Tick Games for Apple Watch · Product design case study",description="How Rick Hollandsworth designed and shipped ten learning games for a child's Apple Watch, prototyping on a 40 mm frame and directing AI to write the SwiftUI code."))
 CASES.append(dict(slug="portfolio-assistant",title="Portfolio Assistant · Designing a verifiable AI answer",description="How Rick built a live portfolio assistant that connects hiring teams with public case studies, feedback and direct contact."))
 CASES.sort(key=lambda c: audiences.audiences[""][3].split().index(c["slug"]))
+
+# Case studies whose page opens with a video but whose card stays a still picture (one moving card per row is enough).
+CARD_STILLS = {
+    "tick-games": '<figure><div class="shot"><img src="assets/img/tick-games.webp" alt="Four Tick Games on Apple Watch: Lighthouse Keeper, Bounce Bay, Shape Zap and Clockaroo" width="1920" height="1080" loading="lazy"></div></figure>',
+}
 
 # Standalone resource pages: _tools/pages/<slug>.html -> <slug>/index.html (same shell as the case pages).
 PAGES = [
@@ -290,6 +296,7 @@ def main():
         thesis = first(r'(<p class="thesis">.*?</p>)', art)
         stats = first(r'(<div class="case-stats">.*?</div>\s*</div>)', art)
         hero = first(r'<div class="case-hero media">\s*(<figure>.*?</figure>)', art)
+        hero = CARD_STILLS.get(slug, hero)
         link = f'work/{slug}/'
         cards.append(f"""    <article class="case case-card" id="{slug}">
       <div class="case-intro">

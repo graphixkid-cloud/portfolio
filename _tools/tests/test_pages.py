@@ -2,7 +2,7 @@ import re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SLUGS = ["verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "portfolio-assistant"]
+SLUGS = ["verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "tick-games", "portfolio-assistant"]
 AUDIENCES = ["consumer", "fintech", "ai-systems"]
 
 

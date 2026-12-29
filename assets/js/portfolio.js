@@ -8,7 +8,7 @@
   var files = {consumer:"consumer",fintech:"fintech","ai-systems":"ai-systems"};
   var version = files[focus] || files[params.get("focus")];
   if(!version && valid.test(campaign) && focus==="work"){
-    var cases={"verizon-family":"consumer","gizmo-watch":"consumer","care-smart":"consumer",ebs:"fintech",finfront:"ai-systems","portfolio-assistant":"ai-systems"};
+    var cases={"verizon-family":"consumer","gizmo-watch":"consumer","care-smart":"consumer","tick-games":"consumer",ebs:"fintech",finfront:"ai-systems","portfolio-assistant":"ai-systems"};
     version=cases[location.pathname.split("/")[2]];
   }
   var tagged=valid.test(campaign) && /^(www\.)?rickhollandsworth\.com$/.test(location.hostname);

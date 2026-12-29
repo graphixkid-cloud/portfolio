@@ -363,6 +363,8 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 #verizon-family.case-card .shot{background:linear-gradient(135deg,#ecebe7,#d6d3cc)}
 #ebs.case-card .shot{background:linear-gradient(140deg,#c4dbe8,#92b4d7)}
 #finfront.case-card .shot{background:#d4d5ec}
+#tick-games .case-hero .shot{background:linear-gradient(135deg,#f5ecd9,#e9d9b8)}
+#tick-games .case-hero .shot img,#tick-games .case-hero .shot video{inset:0;width:100%;height:100%;border-radius:0}
 .case-card .shot img,.case-card .shot video{filter:drop-shadow(0 7px 9px #0e233128)}
 .case-card#verizon-family .shot img{inset:auto 0 0;width:100%;height:auto}
 .case-card#ebs .shot img{inset:auto 6% -6%;width:88%;height:auto;border-radius:5px}
@@ -374,6 +376,8 @@ html.hero-in .hero .stat:nth-child(4){animation-delay:240ms}
 .exchange>div{display:flex;align-items:flex-start;gap:10px}
 .dialogue .exchange img{position:static;width:34px;height:34px;border-radius:50%;flex:none}
 .exchange strong{margin-left:44px}
+/* An odd last card spans the row, picture beside text, so the grid never ends on an empty cell */
+@media(min-width:741px){.portfolio-grid .case-card:last-child:nth-child(odd){grid-column:1/-1}.case-card:last-child:nth-child(odd) .case-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}.case-card:last-child:nth-child(odd) .case-summary .btn{margin-top:0}}
 .adoption{grid-column:1/-1;max-width:72ch}.adoption p{margin:12px 0}
 button[data-open-assistant]{border:none;cursor:pointer;margin:0 16px 8px 0}
 button[hidden]{display:none!important}
@@ -478,7 +482,7 @@ button[hidden]{display:none!important}
     </article>
     <nav class="case-nav" aria-label="More case studies">
   <a class="case-nav-prev" href="../verizon-family/"><span>Previous case study</span><b>Verizon Family</b></a>
-  <a class="case-nav-next" href="../finfront/"><span>Next case study</span><b>FinFront UI SDK</b></a>
+  <a class="case-nav-next" href="../tick-games/"><span>Next case study</span><b>Tick Games</b></a>
 </nav>
   </div>
 </section>

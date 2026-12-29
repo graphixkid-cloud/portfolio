@@ -31,7 +31,7 @@ def test_leaves_out_raw_verizon_nps_and_churn(k):
 
 
 def test_has_case_urls(k):
-    for slug in ["verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "portfolio-assistant"]:
+    for slug in ["verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "tick-games", "portfolio-assistant"]:
         assert f"https://rickhollandsworth.com/work/{slug}/" in k
 
 
@@ -82,4 +82,4 @@ def test_write_knowledge_module(tmp_path):
     pages = json.loads(m.group(2))
     assert pages["home"]["url"] == "https://rickhollandsworth.com/"
     assert pages["ebs"]["url"] == "https://rickhollandsworth.com/work/ebs/"
-    assert set(pages) >= {"home", "verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "portfolio-assistant", "consumer", "fintech", "ai-systems"}
+    assert set(pages) >= {"home", "verizon-family", "ebs", "gizmo-watch", "care-smart", "finfront", "tick-games", "portfolio-assistant", "consumer", "fintech", "ai-systems"}
